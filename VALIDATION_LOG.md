@@ -122,8 +122,65 @@ Jorgensen's 1980 label (87 societies — e.g. Bella Bella Kwakiutl → *Heiltsuk
 The old unlabelled `lang` value is now marked on hover as the WNAI language-*neighbour* grouping,
 not a genealogical classification — it mislabels Klamath and Modoc as "Sahaptian".
 
-## 5. Build check
+## 5. Society names re-checked against both sources
+
+Every map name was re-tested against `df_base.csv` and against the chapter text.
+
+| check | result |
+|---|---|
+| 172 WNAI map names vs CSV `Soc_Name` | **172 / 172 identical**, no orphans either way |
+| 21 external names vs the chapter | all 21 named in the chapter |
+| chapter text extracted for the test | 31 / 31 pages, 96,065 characters |
+
+One correction: **Western Navaho → Western Navajo**, and **Eastern Navaho → Eastern Navajo**.
+Jorgensen's 1980 spelling is *Navaho*; the chapter writes *Navajo* twelve times and *Navaho* once,
+and that once is the title of a 1961 Aberle chapter in the notes, not Donald's own usage. The
+dataset spelling is preserved in each popup under *Other recorded names*.
+
+Names tested for spelling variants and confirmed correct as they stand: Assiniboine and Tutchone
+(both are in the chapter — the PDF's line-breaking splits them as "Assi- boine" and "T utchone",
+which makes a naive search miss them).
+
+## 6. Five culture-area labels withdrawn
+
+Five grouping labels attributed societies to a heading the chapter never uses. Each was searched
+in every plausible spelling over the whitespace- and hyphen-stripped chapter text, with Tlingit,
+Nootka, Yurok, Klamath, Tutchone and Assiniboine as positive controls:
+
+| label | spellings tested | hits |
+|---|---|---|
+| Chinook | chinook, chinuk, tsinuk, chinookan | 0 |
+| Kwakiutl | kwakiutl, kwakwaka, kwagul | 0 |
+| Modoc | modoc, moadoc, modok | 0 |
+| Kutenai | kutenai, kootenai, kootenay, ktunaxa | 0 |
+| Sahaptian | sahaptian, sahaptin, shahaptian | 0 |
+
+For the 12 affected societies the `people` grouping is now blank, so they draw no dashed
+"Donald group" loop and claim no grouping he did not make. Their chapter descriptions are
+unchanged — each already opened by stating that Donald does not name them — and the chips that
+head them now say so: *Northwest Coast — not named individually*, *Plateau — not named
+individually*, *Columbia River network — not named*, *Klamath's neighbours — not named*.
+Affected: the four Kwakiutl societies, Klikitat, Nez Perce, Tenino, Umatilla, Kutenai,
+Lower Chinook, Wishram, Modoc.
+
+## 7. Additions
+
+- **Search** over society names, the dataset's alternate spellings, Donald groupings,
+  language-neighbour groups and culture areas.
+- **Language-neighbour shading** — the CSV's `Language_Neighbor_Group`, i.e. the neighbour
+  grouping of Towner et al. (2012), as 27 hulls over the 28 groups that have more than one member.
+  The 9 societies the dataset marks *sample isolate* are given no group rather than being
+  collected into a spurious one, and the panel states that the grouping is areal, not
+  genealogical — it files Klamath and Modoc under Sahaptian.
+- **Modern boundary overlay** (online build only), labelled in the panel as a present-day
+  reference corresponding to nothing in the dataset or the chapter.
+- Society cards now open with every chapter description folded and are capped at 430 px with
+  internal scrolling.
+
+## 8. Build check
 
 Both files: DATA parses as valid JSON (193 records); all `w_status` / `d_status` / `mention`
 values remain inside the legend filter vocabularies (no silently hidden markers); 209 SVG
-elements render; **0 JavaScript errors**; the offline build issues **0 network requests**.
+elements render, 236 with the language shading on (193 markers, 13 Donald loops, 27 language
+hulls); no society carries a duplicate chapter chip; **0 JavaScript errors**; the offline build
+issues **0 network requests**.

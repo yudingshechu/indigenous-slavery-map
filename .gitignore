@@ -1,0 +1,6 @@
+# Research inputs — kept local, never published
+*.pdf
+df_base.csv
+
+# Local download bundle, rebuilt from the tracked files
+slavery-map-website.zip

@@ -428,8 +428,12 @@ document.getElementById('outlineToggle').onclick=()=>{outlineOn=!outlineOn;setOu
 // the <details> the reader just opened (and its listener), so the section snapped shut on
 // the first click and only held on the second. Re-measure and reposition instead.
 map.on('popupopen', e=>{ const el=e.popup.getElement(); if(!el) return;
-  const reflow=()=>{ const p=e.popup;
+  const reflow=()=>{ const p=e.popup, c=p._contentNode;
+    // _updateLayout blanks the height to re-measure, which clamps the card's scroll
+    // position to 0 — so hold it and put it back.
+    const top=c?c.scrollTop:0;
     if(p._updateLayout) p._updateLayout();
+    if(c && c.scrollTop!==top) c.scrollTop=top;
     if(p._updatePosition) p._updatePosition();
     if(p._adjustPan) p._adjustPan(); };
   el.querySelectorAll('details').forEach(dt=>dt.addEventListener('toggle',reflow)); });

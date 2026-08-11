@@ -423,9 +423,16 @@ function setOutlines(){ outlineOn?outlineLayer.addTo(map):map.removeLayer(outlin
 document.getElementById('outlineToggle').onclick=()=>{outlineOn=!outlineOn;setOutlines();};
 (function(){var p=document.getElementById('panel'),b=document.getElementById('collapseBtn');if(b)b.addEventListener('click',function(){var c=p.classList.toggle('collapsed');b.textContent=c?'+':'\u2013';b.title=c?'Expand panel':'Collapse panel';});})();
 
-// reflow the popup when a collapsible section folds/expands
+// Reflow the popup when a collapsible section folds/expands.
+// Not popup.update(): that re-renders the content from the source string, which discards
+// the <details> the reader just opened (and its listener), so the section snapped shut on
+// the first click and only held on the second. Re-measure and reposition instead.
 map.on('popupopen', e=>{ const el=e.popup.getElement(); if(!el) return;
-  el.querySelectorAll('details').forEach(dt=>dt.addEventListener('toggle',()=>e.popup.update())); });
+  const reflow=()=>{ const p=e.popup;
+    if(p._updateLayout) p._updateLayout();
+    if(p._updatePosition) p._updatePosition();
+    if(p._adjustPan) p._adjustPan(); };
+  el.querySelectorAll('details').forEach(dt=>dt.addEventListener('toggle',reflow)); });
 
 document.getElementById('fitBtn').onclick=()=>map.fitBounds([[26,-168],[62,-64]]);
 

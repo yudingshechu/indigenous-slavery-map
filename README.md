@@ -46,5 +46,5 @@ in each popup are for identification only — no claim on the map rests on them.
   societies. *Human Nature*, 23(3), 283–305. <https://doi.org/10.1007/s12110-012-9142-z> —
   the source of the language-neighbour grouping used for the language shading.
 - Basemaps: Esri World Physical Map (Esri, US NPS); OpenTopoMap (CC-BY-SA) / OpenStreetMap
-  contributors; CARTO. Modern boundary overlay: Esri World Boundaries and Places.
+  contributors; Esri World Light Gray Base (Esri, HERE, Garmin, OpenStreetMap contributors). Modern boundary overlay: Esri World Boundaries and Places.
   Offline basemap: Natural Earth (public domain).

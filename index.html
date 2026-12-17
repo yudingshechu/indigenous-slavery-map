@@ -258,7 +258,7 @@ const map=L.map('map',{center:[46,-116],zoom:4,minZoom:3,worldCopyJump:true});
 map.createPane('outlinePane'); map.getPane('outlinePane').style.zIndex=350;
 const baseTerrain=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:13,maxNativeZoom:8,attribution:'Elevation: Esri World Physical Map (Esri, US NPS) \u00b7 data: D-PLACE WNAI (Jorgensen 1980) + Donald ch.9'});
 const baseTopo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:15,subdomains:'abc',attribution:'\u00a9 OpenTopoMap (CC-BY-SA) \u00b7 \u00a9 OpenStreetMap contributors'});
-const baseLight=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'\u00a9 OpenStreetMap \u00a9 CARTO'});
+const baseLight=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:16,attribution:'Light gray basemap: Esri, HERE, Garmin, \u00a9 OpenStreetMap contributors'});
 baseTerrain.addTo(map);
 map.createPane('refPane'); map.getPane('refPane').style.zIndex=300;
 const refBorders=L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places_Alternate/MapServer/tile/{z}/{y}/{x}',{pane:'refPane',maxZoom:13,maxNativeZoom:12,opacity:0.9,attribution:'Modern boundaries \u0026 place names: Esri'});
